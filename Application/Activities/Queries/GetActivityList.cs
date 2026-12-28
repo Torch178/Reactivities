@@ -3,6 +3,7 @@ using MediatR;
 using Domain;
 using Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace Application.Activities;
 
@@ -14,6 +15,7 @@ public class GetActivityList
     {
         public async Task<List<Activity>> Handle(Query request, CancellationToken cancellationToken)
         {
+            
             return await context.Activities.ToListAsync(cancellationToken);
         }
     }
